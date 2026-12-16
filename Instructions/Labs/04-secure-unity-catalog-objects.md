@@ -4,20 +4,20 @@ lab:
   title: Secure Unity Catalog objects
   module: Secure Unity Catalog objects
   module-url: https://learn.microsoft.com/training/modules/secure-unity-catalog-objects/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/04-secure-unity-catalog-objects.ipynb
-  description: In this lab, you secure Unity Catalog objects in Azure Databricks by granting fine-grained access control to a Databricks group, applying row filters to restrict customer data by region, and masking PII email addresses using column mask functions. You also create an Azure Key Vault-backed secret scope and retrieve secrets securely inside a notebook, so sensitive credentials are never exposed in code.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/04-secure-unity-catalog-objects.ipynb
+  description: In this lab, you secure Unity Catalog objects in Databricks by granting fine-grained access control to a Databricks group, applying row filters to restrict customer data by region, and masking PII email addresses using column mask functions. You also create a Databricks-backed secret scope and retrieve secrets securely inside a notebook, so sensitive credentials are never exposed in code.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
 # Lab 04: Secure Unity Catalog Objects
 
 ## Scenario
 
-You are a data engineer at **NorthMart Retail**, a national supermarket chain operating across four regions: North, South, East, and West. Your team manages a centralized data platform in Azure Databricks, containing customer data, loyalty programme records, and regional sales transactions.
+You are a data engineer at **NorthMart Retail**, a national supermarket chain operating across four regions: North, South, East, and West. Your team manages a centralized data platform in Databricks, containing customer data, loyalty programme records, and regional sales transactions.
 
 The security team has raised several concerns:
 
@@ -25,7 +25,7 @@ The security team has raised several concerns:
 - Customer email addresses are personally identifiable information (PII) and must be masked for most users.
 - A third-party loyalty platform requires an API key to integrate — that key must never be stored in notebooks or code.
 
-In this lab, you address all three concerns by implementing **access control**, **row filtering**, **column masking**, and **Azure Key Vault-backed secrets** in Azure Databricks Unity Catalog.
+In this lab, you address all three concerns by implementing **access control**, **row filtering**, **column masking**, and **Databricks-backed secrets** in Databricks Unity Catalog.
 
 ## Objectives
 
@@ -34,8 +34,8 @@ By the end of this lab, you will have:
 - Granted and verified schema-level permissions to a Databricks group using SQL.
 - Applied a row filter function to restrict customer records by region.
 - Applied a column mask to protect PII email data.
-- Created an Azure Key Vault and stored a secret.
-- Created a Key Vault-backed secret scope in Azure Databricks.
+- Created a secret in a Databricks-backed secret scope.
+- Created a Databricks-backed secret scope.
 - Retrieved a secret securely inside a notebook.
 
 This lab should take approximately **35–40 minutes** to complete.
@@ -56,21 +56,21 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 Before starting this lab, ensure you have:
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - An active **Unity Catalog metastore** attached to the workspace.
 - The **CREATE CATALOG** privilege on the metastore.
-- An **Azure subscription** where you can create a Key Vault.
+- A Databricks workspace where you can create a secret scope.
 - Familiarity with basic SQL (CREATE TABLE, SELECT, GRANT).
 
 ---
 
 ## Import the lab notebook
 
-1. In your Azure Databricks workspace, select **Workspace** in the left sidebar.
+1. In your Databricks workspace, select **Workspace** in the left sidebar.
 2. Navigate to or create a folder where you want to store this lab.
 3. Select the **⋮** (kebab) menu next to the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and select **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/04-secure-unity-catalog-objects.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/04-secure-unity-catalog-objects.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ---
@@ -88,64 +88,44 @@ You will grant permissions to a Databricks group in Exercise 1. Create the group
 
 ---
 
-## Before Exercise 4: Create an Azure Key Vault
+## Before Exercise 4: Create a Databricks-backed secret scope
 
-Exercise 4 requires an Azure Key Vault with a pre-created secret. Complete these steps in the Azure Portal before reaching Exercise 4 in the notebook, or prepare them in parallel.
+Exercise 4 retrieves a secret at runtime. In the native Databricks version, use a Databricks-backed secret scope for this lab; do not create a cloud-provider vault or place the value in notebook source.
 
-### Step 1: Create the Key Vault
+> **Production note:** For production workloads, your organization may use a cloud secret manager integrated with Databricks. The notebook access pattern remains `dbutils.secrets.get()`.
 
-1. Open the [Azure Portal](https://portal.azure.com) and select **Create a resource**.
-2. Search for **Key Vault** and select **Create**.
-3. Configure the Key Vault:
-   - **Resource group**: use your lab resource group.
-   - **Key vault name**: `kv-northmart-<your-initials>` (must be globally unique).
-   - **Region**: the same region as your Databricks workspace.
-   - **Pricing tier**: Standard.
-4. On the **Access configuration** tab, set the **Permission model** to **Vault access policy**.
-5. Select **Review + create**, then **Create**.
+### Step 1: Create the scope
 
-### Step 2: Add an access policy for your user
+From a local terminal with the Databricks CLI authenticated to this workspace, create a scope:
 
-1. Once the Key Vault is deployed, open it in the portal.
-2. Select **Access policies** → **Create**.
-3. Under **Secret permissions**, select **Get** and **List**.
-4. Under **Principal**, search for and select your own Azure user account.
-5. Select **Create** to save the policy.
+```bash
+databricks secrets create-scope retail-secrets
+```
 
-### Step 3: Add a secret
+### Step 2: Store the sample secret
 
-1. In the Key Vault, select **Secrets** → **Generate/Import**.
-2. Set the following:
-   - **Name**: `loyalty-api-key`
-   - **Value**: `NORTHMART-LOYALTY-2026-SECURE`
-3. Select **Create**.
+Store the sample loyalty API key interactively so it is not written into shell history or notebook code:
 
-### Step 4: Note down the Key Vault details
+```bash
+databricks secrets put-secret retail-secrets loyalty-api-key
+```
 
-Before leaving the Key Vault, navigate to **Properties** and copy:
-- **Vault URI** (DNS Name), for example: *https://kv-northmart-abc.vault.azure.net/*
-- **Resource ID**, for example: */subscriptions/xxxxxxxx/resourceGroups/rg-lab/providers/Microsoft.KeyVault/vaults/kv-northmart-abc*
+When prompted, enter a value such as `NORTHMART-LOYALTY-DEMO-2026-SECURE`. The value is redacted when retrieved in Databricks.
 
-You will need both values when creating the Databricks secret scope in Exercise 4.
+### Step 3: Verify the scope
 
-### Step 5: Create a Databricks secret scope
+```bash
+databricks secrets list-scopes
+databricks secrets list-secrets retail-secrets
+```
 
-1. In your browser, navigate to:
+The notebook can now retrieve the secret with:
 
-    ```
-    https://<your-databricks-workspace-url>#secrets/createScope
-    ```
+```python
+api_key = dbutils.secrets.get(scope="retail-secrets", key="loyalty-api-key")
+```
 
-    > ⚠️ The **S** in **createScope** must be uppercase. Replace `<your-databricks-workspace-url>` with your actual workspace URL (omit any trailing '/').
-
-2. Configure the scope:
-   - **Scope Name**: `retail-kv-scope`
-   - **Manage Principal**: `All workspace users`
-   - **DNS Name**: paste the Vault URI from Step 4.
-   - **Resource ID**: paste the Resource ID from Step 4.
-3. Select **Create**.
-
-> ✅ **Expected result:** You should see a confirmation message that the scope was created. The scope is now linked to your Azure Key Vault, and any secrets you add there are accessible from Databricks notebooks.
+> Never print the secret value or commit it to source control.
 
 ---
 

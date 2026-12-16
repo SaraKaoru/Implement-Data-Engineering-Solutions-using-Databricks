@@ -1,19 +1,19 @@
 ---
 lab:
   index: 13
-  title: Monitor, Troubleshoot, and Optimize Workloads in Azure Databricks
-  module: Monitor, Troubleshoot, and Optimize Workloads in Azure Databricks
+  title: Monitor, Troubleshoot, and Optimize Workloads in Databricks
+  module: Monitor, Troubleshoot, and Optimize Workloads in Databricks
   module-url: https://learn.microsoft.com/training/modules/monitor-troubleshoot-optimize-workloads-azure-databricks/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/13-monitor-troubleshoot-optimize-workloads-azure-databricks.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/13-monitor-troubleshoot-optimize-workloads-azure-databricks.ipynb
   description: In this lab, you generate synthetic workloads with intentional data skew and excessive shuffle, use the Spark UI to diagnose the performance problems, and apply targeted fixes using broadcast joins, Adaptive Query Execution, and shuffle reduction techniques.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
-# Lab 13: Monitor, Troubleshoot, and Optimize Workloads in Azure Databricks
+# Lab 13: Monitor, Troubleshoot, and Optimize Workloads in Databricks
 
 ## Introduction
 
@@ -47,7 +47,7 @@ Use it to:
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You have permission to create catalogs and schemas in Unity Catalog.
 - Basic familiarity with PySpark DataFrames is helpful.
 
@@ -69,8 +69,8 @@ This lab requires a **classic compute cluster** (not Serverless). Some Spark con
    | **Policy** | Unrestricted |
    | **Single node** | Enabled |
    | **Access mode** | Single user |
-   | **Databricks Runtime** | Latest LTS (non-ML) — **make sure to pick a non-Photon runtime** |
-   | **Node type** | Choose the smallest available (e.g. `Standard_DS3_v2` or equivalent) |
+   | **Databricks Runtime** | Latest LTS (non-ML); disable Photon for this demonstration |
+   | **Node type** | Choose the smallest available node type for the workspace cloud |
    | **Auto-terminate** | 30 minutes |
 
 4. Expand **Advanced options**, then click the **Spark** tab. Add the following line to the **Spark config** box to explicitly disable Photon:
@@ -89,7 +89,7 @@ This lab requires a **classic compute cluster** (not Serverless). Some Spark con
 2. Navigate to or create a folder where you want to store the lab.
 3. Click the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/13-monitor-troubleshoot-optimize-workloads-azure-databricks.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/13-monitor-troubleshoot-optimize-workloads-azure-databricks.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, select the **perf-lab** cluster you created above.
 
 ---

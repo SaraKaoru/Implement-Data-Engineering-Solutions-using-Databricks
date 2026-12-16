@@ -4,20 +4,20 @@ lab:
   title: Govern Unity Catalog objects
   module: Govern Unity Catalog objects
   module-url: https://learn.microsoft.com/training/modules/govern-unity-catalog-objects/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/05-govern-unity-catalog-objects.ipynb
-  description: In this lab, you apply Unity Catalog governance controls to a connected vehicle data platform built on Azure Databricks. You use SQL to tag tables and columns for PII classification, configure Delta Lake retention policies and run VACUUM to purge deleted data, and enable predictive optimization. You then query system tables to trace data lineage programmatically and analyse the audit log to answer compliance questions about who accessed data and when.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/05-govern-unity-catalog-objects.ipynb
+  description: In this lab, you apply Unity Catalog governance controls to a connected vehicle data platform built on Databricks. You use SQL to tag tables and columns for PII classification, configure Delta Lake retention policies and run VACUUM to purge deleted data, and enable predictive optimization. You then query system tables to trace data lineage programmatically and analyse the audit log to answer compliance questions about who accessed data and when.
   duration: 30 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
 # Lab 05: Govern Unity Catalog Objects
 
 ## Scenario
 
-You are a data engineer at **AutoSphere AG**, a global automotive manufacturer building a connected vehicle data platform on Azure Databricks. The platform ingests telemetry from millions of vehicles, manages customer and vehicle registration data, and tracks service records.
+You are a data engineer at **AutoSphere AG**, a global automotive manufacturer building a connected vehicle data platform on Databricks. The platform ingests telemetry from millions of vehicles, manages customer and vehicle registration data, and tracks service records.
 
 The data governance team has raised the following concerns:
 
@@ -25,7 +25,7 @@ The data governance team has raised the following concerns:
 - The data team needs **full lineage visibility** to understand how tables are derived and trace the impact of upstream changes.
 - The compliance team needs to **audit who accessed what data and when**, using queryable logs rather than manual log searches.
 
-In this lab, you address all these concerns by applying tagging, retention policies, lineage queries, and audit log analysis in Azure Databricks Unity Catalog.
+In this lab, you address all these concerns by applying tagging, retention policies, lineage queries, and audit log analysis in Databricks Unity Catalog.
 
 ---
 
@@ -57,7 +57,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 Before starting this lab, ensure you have:
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - An active **Unity Catalog metastore** attached to the workspace.
 - The **CREATE CATALOG** privilege on the metastore.
 - Familiarity with basic SQL (CREATE TABLE, SELECT, ALTER TABLE).
@@ -66,11 +66,11 @@ Before starting this lab, ensure you have:
 
 ## Import the lab notebook
 
-1. In your Azure Databricks workspace, select **Workspace** in the left sidebar.
+1. In your Databricks workspace, select **Workspace** in the left sidebar.
 2. Navigate to or create a folder where you want to store this lab.
 3. Select the **⋮** (kebab) menu next to the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and select **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/05-govern-unity-catalog-objects.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/05-govern-unity-catalog-objects.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ---
@@ -83,7 +83,7 @@ After completing Exercise 1 in the notebook (which creates your tables), come ba
 
 ### View table lineage
 
-1. In your Azure Databricks workspace, select **Catalog** in the left sidebar to open Catalog Explorer.
+1. In your Databricks workspace, select **Catalog** in the left sidebar to open Catalog Explorer.
 2. Navigate to **automotive_catalog** > **governance_lab**.
 3. Select the **vehicle_telemetry** table.
 4. Select the **Lineage** tab.

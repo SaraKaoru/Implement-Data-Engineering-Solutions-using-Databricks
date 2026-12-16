@@ -1,23 +1,23 @@
 ---
 lab:
   index: 06
-  title: Design and implement data modeling with Azure Databricks
-  module: Design and implement data modeling with Azure Databricks
+  title: Design and implement data modeling with Databricks
+  module: Design and implement data modeling with Databricks
   module-url: https://learn.microsoft.com/training/modules/design-implement-data-modeling-unity-catalog/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/06-design-implement-data-modeling-unity-catalog.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/06-design-implement-data-modeling-unity-catalog.ipynb
   description: In this lab, you design and implement a Delta Lake data model in Unity Catalog for a retail banking scenario, building a customer dimension with SCD Type 2 history tracking and a transaction fact table with liquid clustering. You apply Change Data Feed to build a queryable FCA compliance audit trail and use Delta Lake time travel to inspect and restore previous table versions.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
-# Lab 06: Design and implement data modeling with Azure Databricks
+# Lab 06: Design and implement data modeling with Databricks
 
 ## Scenario
 
-You are a data engineer at **Northbank Financial**, a retail bank operating across the United Kingdom. The data engineering team is building a modern lakehouse platform on Azure Databricks to power customer analytics, regulatory reporting, and fraud detection.
+You are a data engineer at **Northbank Financial**, a retail bank operating across the United Kingdom. The data engineering team is building a modern lakehouse platform on Databricks to power customer analytics, regulatory reporting, and fraud detection.
 
 The team needs to address the following requirements:
 
@@ -59,7 +59,7 @@ To open Genie Code, click the ![assistant-icon](https://raw.githubusercontent.co
 
 Before starting this lab, ensure you have:
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - An active **Unity Catalog metastore** attached to the workspace.
 - The **CREATE CATALOG** privilege on the metastore.
 - Familiarity with basic SQL (CREATE TABLE, SELECT, MERGE) and Python/PySpark.
@@ -68,11 +68,11 @@ Before starting this lab, ensure you have:
 
 ## Import the lab notebook
 
-1. In your Azure Databricks workspace, click **Workspace** in the left sidebar.
+1. In your Databricks workspace, click **Workspace** in the left sidebar.
 2. Navigate to or create a folder where you want to store this lab.
 3. Click the **⋮** (kebab) menu next to the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/06-design-implement-data-modeling-unity-catalog.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/06-design-implement-data-modeling-unity-catalog.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ---

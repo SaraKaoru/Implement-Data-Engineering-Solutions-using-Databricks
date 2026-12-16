@@ -4,22 +4,22 @@ lab:
   title: Ingest data into Unity Catalog
   module: Ingest data into Unity Catalog
   module-url: https://learn.microsoft.com/training/modules/ingest-data-into-unity-catalog/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/07-ingest-data-into-unity-catalog.ipynb
-  description: In this lab, you practise the core data ingestion techniques available in Azure Databricks. You load CSV files from a Unity Catalog managed volume into Delta tables using PySpark DataFrames, SQL COPY INTO, and CREATE TABLE AS SELECT. You also configure Auto Loader to automatically detect and process new files from cloud storage, demonstrating exactly-once ingestion for continuously arriving data.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/07-ingest-data-into-unity-catalog.ipynb
+  description: In this lab, you practise the core data ingestion techniques available in Databricks. You load CSV files from a Unity Catalog managed volume into Delta tables using PySpark DataFrames, SQL COPY INTO, and CREATE TABLE AS SELECT. You also configure Auto Loader to automatically detect and process new files from cloud storage, demonstrating exactly-once ingestion for continuously arriving data.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
 # Lab 07: Ingest Data into Unity Catalog
 
 ## Scenario
 
-You are a data engineer at **Solaris Energy**, a renewable energy company operating solar farms in Spain and Germany, and wind turbine installations in the Netherlands and Denmark. Your team is building a centralised data platform on Azure Databricks to consolidate energy production readings, turbine maintenance events, and grid telemetry from all sites.
+You are a data engineer at **Solaris Energy**, a renewable energy company operating solar farms in Spain and Germany, and wind turbine installations in the Netherlands and Denmark. Your team is building a centralised data platform on Databricks to consolidate energy production readings, turbine maintenance events, and grid telemetry from all sites.
 
-In this lab, you will practise the core data ingestion techniques available in Azure Databricks: batch ingestion with PySpark DataFrames, SQL-based file loading with **COPY INTO**, aggregated table creation with **CTAS**, and continuous file detection with **Auto Loader**.
+In this lab, you will practise the core data ingestion techniques available in Databricks: batch ingestion with PySpark DataFrames, SQL-based file loading with **COPY INTO**, aggregated table creation with **CTAS**, and continuous file detection with **Auto Loader**.
 
 By the end of this lab, you will be able to:
 
@@ -48,7 +48,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You have the **Data Engineer** or equivalent role in the workspace, with permission to create catalogs and volumes
 - Basic familiarity with SQL and Python
 
@@ -75,7 +75,7 @@ Follow these steps to import the lab notebook into your Databricks workspace:
 2. Navigate to or create a folder where you want to store the lab (for example, /Users/<your-email>/Labs).
 3. Click the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/07-ingest-data-into-unity-catalog.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/07-ingest-data-into-unity-catalog.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ---

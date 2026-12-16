@@ -4,13 +4,13 @@ lab:
   title: Cleanse, transform, and load data into Unity Catalog
   module: Cleanse, transform, and load data into Unity Catalog
   module-url: https://learn.microsoft.com/training/modules/cleanse-transform-load-data-into-unity-catalog/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/08-cleanse-transform-load-data-into-unity-catalog.ipynb
-  description: In this lab, you clean and reshape raw real estate data in Azure Databricks. You choose the right data types for prices and timestamps, remove duplicate listings and fill missing values using PySpark, and combine data across tables with inner and left joins. You also use SQL PIVOT and UNPIVOT to restructure market statistics for trend analysis.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/08-cleanse-transform-load-data-into-unity-catalog.ipynb
+  description: In this lab, you clean and reshape raw real estate data in Databricks. You choose the right data types for prices and timestamps, remove duplicate listings and fill missing values using PySpark, and combine data across tables with inner and left joins. You also use SQL PIVOT and UNPIVOT to restructure market statistics for trend analysis.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
 # Lab 08: Cleanse, transform, and load data into Unity Catalog
@@ -44,7 +44,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You are familiar with basic SQL and Python/PySpark concepts.
 
 ---
@@ -58,7 +58,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 3. Click the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/08-cleanse-transform-load-data-into-unity-catalog.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/08-cleanse-transform-load-data-into-unity-catalog.ipynb`
 
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 

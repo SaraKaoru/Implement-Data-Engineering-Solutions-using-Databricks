@@ -1,19 +1,19 @@
 ---
 lab:
   index: 10
-  title: Design and implement data pipelines with Azure Databricks
-  module: Design and implement data pipelines with Azure Databricks
+  title: Design and implement data pipelines with Databricks
+  module: Design and implement data pipelines with Databricks
   module-url: https://learn.microsoft.com/training/modules/design-implement-data-pipelines/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/10-design-implement-data-pipelines.ipynb
-  description: In this lab, you build a medallion architecture pipeline (Bronze → Silver → Gold) for GlobStay hotel booking data, applying cleaning rules such as deduplication, null filtering, and date validation before producing Gold-layer aggregations for property and channel performance. You implement error handling and parameterize notebooks for job orchestration. You then configure a Lakeflow Job in the Azure Databricks UI with sequential task dependencies, retry policies, failure notifications, and an If/else condition task for data quality routing.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/10-design-implement-data-pipelines.ipynb
+  description: In this lab, you build a medallion architecture pipeline (Bronze → Silver → Gold) for GlobStay hotel booking data, applying cleaning rules such as deduplication, null filtering, and date validation before producing Gold-layer aggregations for property and channel performance. You implement error handling and parameterize notebooks for job orchestration. You then configure a Lakeflow Job in the Databricks UI with sequential task dependencies, retry policies, failure notifications, and an If/else condition task for data quality routing.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
-# Lab 10: Design and implement data pipelines with Azure Databricks
+# Lab 10: Design and implement data pipelines with Databricks
 
 ## Introduction
 
@@ -41,7 +41,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You have permission to create catalogs and schemas in Unity Catalog.
 - Basic familiarity with PySpark and Spark SQL.
 
@@ -55,7 +55,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 2. Navigate to or create a folder where you want to store the lab.
 3. Click the **⋮** (kebab menu) or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/10-design-implement-data-pipelines.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/10-design-implement-data-pipelines.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ### Work through the notebook exercises
@@ -68,7 +68,7 @@ The notebook contains five exercises. Run the provided setup cells and then comp
 
 ## Part 2: Orchestrate with Lakeflow Jobs (UI exercises)
 
-These exercises use the Azure Databricks UI. You have already built the notebook logic — now you will stitch those notebooks together into a production-grade multi-task pipeline.
+These exercises use the Databricks UI. You have already built the notebook logic — now you will stitch those notebooks together into a production-grade multi-task pipeline.
 
 > **Note:** For this exercise, you will reference the notebook you imported in Part 1. In a real project you would create separate notebooks for each layer. For demonstration purposes, you'll configure the same notebook three times with different parameters.
 

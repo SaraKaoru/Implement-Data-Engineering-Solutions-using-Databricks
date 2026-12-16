@@ -1,19 +1,19 @@
 ---
 lab:
   index: 12
-  title: Implement Development Lifecycle Processes in Azure Databricks
-  module: Implement Development Lifecycle Processes in Azure Databricks
+  title: Implement Development Lifecycle Processes in Databricks
+  module: Implement Development Lifecycle Processes in Databricks
   module-url: https://learn.microsoft.com/training/modules/implement-development-lifecycle-processes-in-azure-databricks/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/12-implement-development-lifecycle-processes-in-azure-databricks.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/12-implement-development-lifecycle-processes-in-azure-databricks.ipynb
   description: In this lab, you implement a testing strategy for a data transformation pipeline using pytest, then package and deploy the pipeline as a Declarative Automation Bundle using the Databricks CLI.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
-# Lab 12: Implement Development Lifecycle Processes in Azure Databricks
+# Lab 12: Implement Development Lifecycle Processes in Databricks
 
 ## Introduction
 
@@ -29,11 +29,11 @@ This lab is structured in three parts:
 
 | Part | Topic | Where you work |
 |------|-------|--------|
-| **Part 1** | Implement unit tests with pytest | In a notebook running on Serverless compute in your Azure Databricks workspace |
-| **Part 2** | Configure a Declarative Automation Bundle | In a **PowerShell terminal on your local machine** (the Databricks CLI runs locally) |
-| **Part 3** | Deploy and verify the bundle with the Databricks CLI | In the same **local PowerShell terminal**, then verify in the Databricks workspace UI |
+| **Part 1** | Implement unit tests with pytest | In a notebook running on Serverless compute in your Databricks workspace |
+| **Part 2** | Configure a Declarative Automation Bundle | In a **local terminal on your local machine** (the Databricks CLI runs locally) |
+| **Part 3** | Deploy and verify the bundle with the Databricks CLI | In the same **local terminal**, then verify in the Databricks workspace UI |
 
-> **Important:** Parts 2 and 3 use the **Databricks CLI installed on your computer/lab virtual machine**, not a terminal inside the Databricks workspace. Open a local PowerShell window for those parts and keep it open throughout.
+> **Important:** Parts 2 and 3 use the **Databricks CLI installed on your computer/lab virtual machine**, not a terminal inside the Databricks workspace. Open a local terminal window for those parts and keep it open throughout.
 
 ---
 
@@ -53,7 +53,7 @@ Use it to:
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You have permission to create jobs in the workspace (required for Part 3).
 - Basic familiarity with Python and pytest.
 
@@ -67,7 +67,7 @@ Use it to:
 2. Navigate to or create a folder where you want to store the lab.
 3. Click the **⋮** (kebab menu) or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/12-implement-development-lifecycle-processes-in-azure-databricks.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/12-implement-development-lifecycle-processes-in-azure-databricks.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ### Work through the notebook
@@ -88,42 +88,38 @@ Declarative Automation Bundles (DABs) let you define your Databricks resources �
 
 In this part, you create a bundle for the order processing job using the **Databricks CLI** on your local machine.
 
-> **Where you work:** All commands in Parts 2 and 3 run in a **PowerShell terminal on your own computer or Lab Virtual Machine**. Open **Windows Terminal** or **PowerShell** now and keep it open for the rest of the lab. The Databricks CLI talks to your workspace over the network — you do **not** run these commands inside the Databricks web UI.
+> **Where you work:** All commands in Parts 2 and 3 run in a **local terminal on your own computer or Lab Virtual Machine**. Open your preferred terminal now and keep it open for the rest of the lab. The Databricks CLI talks to your workspace over the network — you do **not** run these commands inside the Databricks web UI.
 
 ### Install and configure the Databricks CLI
 
-1. In your local PowerShell window, install the Databricks CLI:
+1. In your local terminal window, install the Databricks CLI:
 
-   ```powershell
-   winget install Databricks.DatabricksCLI
-   ```
+   Follow the current Databricks CLI installation instructions for your operating system, then verify the installation:
 
-   Then **close and reopen** PowerShell so the new `databricks` command is on your PATH, and verify the installation:
-
-   ```powershell
+   ```bash
    databricks --version
    ```
 
-   *Expected outcome:* the command prints a version number (for example, `Databricks CLI v0.x.x`). If it reports that the command is not recognized, reopen PowerShell and try again.
+   *Expected outcome:* the command prints a version number (for example, `Databricks CLI v0.x.x`). If it reports that the command is not recognized, reopen the terminal and try again.
 
-2. Authenticate the CLI against your Azure Databricks workspace:
+2. Authenticate the CLI against your Databricks workspace:
 
-   ```powershell
+   ```bash
    databricks auth login --host https://<your-workspace-url>
    ```
 
-   Replace **<your-workspace-url>** with the URL of your workspace (for example, https://adb-1234567890123456.7.azuredatabricks.net). You can copy this from the address bar of your browser when the workspace is open. When prompted for a **profile name**, press Enter to accept the default. A browser window opens — sign in and approve the request.
+   Replace **<workspace-host>** with the URL of your workspace. You can copy this from the address bar of your browser when the workspace is open. When prompted for a **profile name**, press Enter to accept the default. A browser window opens — sign in and approve the request.
 
-   *Expected outcome:* PowerShell displays `Profile DEFAULT was successfully saved`, confirming the CLI is now authenticated to your workspace.
+   *Expected outcome:* the terminal displays `Profile DEFAULT was successfully saved`, confirming the CLI is now authenticated to your workspace.
 
 3. Create a new project directory and the two subfolders the bundle needs, then move into the project directory:
 
-   ```powershell
-   mkdir ~/order-pipeline-bundle; cd ~/order-pipeline-bundle
-   mkdir notebooks, resources
+   ```bash
+   mkdir -p ~/order-pipeline-bundle/notebooks ~/order-pipeline-bundle/resources
+   cd ~/order-pipeline-bundle
    ```
 
-   *Expected outcome:* your PowerShell prompt now ends in `order-pipeline-bundle`, and the folder contains empty `notebooks` and `resources` subfolders. Run `ls` to confirm.
+   *Expected outcome:* your terminal prompt now ends in `order-pipeline-bundle`, and the folder contains empty `notebooks` and `resources` subfolders. Run `ls` to confirm.
 
 ### Create the bundle configuration file
 
@@ -146,8 +142,8 @@ You create this file with a plain-text editor rather than from the command line,
 
 1. Open the `order-pipeline-bundle` folder in a text editor:
 
-   - **VS Code** (recommended): in your PowerShell window, run `code .` to open the current folder. If the `code` command isn't available, open VS Code manually and select **File** > **Open Folder**, then choose your `order-pipeline-bundle` folder.
-   - **Notepad**: run `notepad databricks.yml`. Notepad asks whether to create the file because it doesn't exist yet — select **Yes**.
+   - **VS Code** (recommended): in your terminal window, run `code .` to open the current folder. If the `code` command isn't available, open VS Code manually and select **File** > **Open Folder**, then choose your `order-pipeline-bundle` folder.
+   - Or open the folder in any text editor and create `databricks.yml` directly in the project root.
 
 2. Create a new file named **databricks.yml** in the root of the `order-pipeline-bundle` folder (in VS Code, select **New File** and name it `databricks.yml`).
 
@@ -197,24 +193,24 @@ You create this file with a plain-text editor rather than from the command line,
 
 > 🤖 **Genie Code tip:** Ask *"Show me a complete Declarative Automation Bundle databricks.yml example with two targets, job tasks, and custom variables"* to get a full reference configuration you can adapt.
 
-> **Need the solution?** A completed reference file with all `# TODO` sections filled in is available at [Allfiles/answers/12-databricks-bundle-with-answers.yml](https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/answers/12-databricks-bundle-with-answers.yml). Try to complete the `# TODO` sections yourself first, then compare your work against the solution.
+> **Need the solution?** A completed reference file with all `# TODO` sections filled in is available at [Allfiles/answers/12-databricks-bundle-with-answers.yml](https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/answers/12-databricks-bundle-with-answers.yml). Try to complete the `# TODO` sections yourself first, then compare your work against the solution.
 
-*Expected outcome:* a databricks.yml file exists in the root of order-pipeline-bundle, containing the cluster_policy_id variable, the second transform-data task with its depends_on, and the prod target you added. You can confirm it from PowerShell with `Get-Content databricks.yml`.
+*Expected outcome:* a databricks.yml file exists in the root of order-pipeline-bundle, containing the cluster_policy_id variable, the second transform-data task with its depends_on, and the prod target you added. You can confirm it from the terminal with `cat databricks.yml`.
 
 ### Create placeholder notebooks (required for validation)
 
 Bundle validation checks that every notebook referenced in `databricks.yml` actually exists on disk **and is a Databricks notebook**. A plain `.py` file isn't enough — a Databricks source-format notebook must begin with the special first line `# Databricks notebook source`, and the file must be saved as **UTF-8 without a byte-order mark (BOM)**. If the file has a BOM or uses a different encoding, the Databricks CLI can't detect the header and validation fails with *"... is not a notebook"* — even though the text looks correct in an editor.
 
-Run these commands in your local PowerShell window (still inside the `order-pipeline-bundle` folder) to create both placeholder notebooks as BOM-free UTF-8:
+Run these commands in your local terminal window (still inside the `order-pipeline-bundle` folder) to create both placeholder notebooks as BOM-free UTF-8:
 
-```powershell
-[System.IO.File]::WriteAllLines("$PWD\notebooks\validate.py",  @("# Databricks notebook source", "# validate"))
-[System.IO.File]::WriteAllLines("$PWD\notebooks\transform.py", @("# Databricks notebook source", "# transform"))
+```bash
+printf '%s\n' '# Databricks notebook source' '# validate' > notebooks/validate.py
+printf '%s\n' '# Databricks notebook source' '# transform' > notebooks/transform.py
 ```
 
-> **Why not `Set-Content`?** `Set-Content` (and `Out-File`) can prepend a BOM or use UTF-16 depending on your PowerShell version, which is exactly what triggers the *"is not a notebook"* error. `[System.IO.File]::WriteAllLines` always writes UTF-8 **without** a BOM, so the magic header is the very first thing in the file.
+> **Why use `printf`?** These commands write plain UTF-8 text without a BOM, so the Databricks notebook header is the very first line.
 
-*Expected outcome:* the `notebooks` folder contains `validate.py` and `transform.py`, each starting with `# Databricks notebook source`. Run `Get-Content notebooks/validate.py` to confirm the header is on line 1. When you rerun `databricks bundle validate`, the *"is not a notebook"* error is gone.
+*Expected outcome:* the `notebooks` folder contains `validate.py` and `transform.py`, each starting with `# Databricks notebook source`. Run `head -n 1 notebooks/validate.py` to confirm the header is on line 1. When you rerun `databricks bundle validate`, the *"is not a notebook"* error is gone.
 
 ---
 
@@ -222,13 +218,13 @@ Run these commands in your local PowerShell window (still inside the `order-pipe
 
 With your bundle configured, you use the **Databricks CLI** to validate, preview, and deploy it to your workspace.
 
-> **Where you work:** Run every command in this part in your **local PowerShell window**, from inside the `order-pipeline-bundle` folder. If you closed PowerShell, reopen it and run `cd ~/order-pipeline-bundle` first.
+> **Where you work:** Run every command in this part in your **local terminal window**, from inside the `order-pipeline-bundle` folder. If you closed the terminal, reopen it and run `cd ~/order-pipeline-bundle` first.
 
 ### Step 1 — Validate the bundle
 
 Run the following command from inside the order-pipeline-bundle directory. This checks that your databricks.yml is syntactically correct and references valid resources.
 
-```powershell
+```bash
 databricks bundle validate
 ```
 
@@ -240,13 +236,13 @@ databricks bundle validate
 
 Before making any changes to your workspace, preview what the deployment would create or update:
 
-```powershell
+```bash
 databricks bundle plan
 ```
 
 Review the output. *Expected outcome:* the plan reports that the order-pipeline-job would be **created** (since it doesn't exist yet) — no resources are changed at this stage. To run the plan against a specific target, name it explicitly:
 
-```powershell
+```bash
 databricks bundle plan -t dev
 ```
 
@@ -254,7 +250,7 @@ databricks bundle plan -t dev
 
 Deploy the bundle to the `dev` target:
 
-```powershell
+```bash
 databricks bundle deploy -t dev
 ```
 
@@ -268,7 +264,7 @@ During deployment, the CLI:
 
 Confirm the deployment succeeded:
 
-```powershell
+```bash
 databricks bundle summary
 ```
 
@@ -282,7 +278,7 @@ databricks bundle summary
 
 To remove the deployed resources from your workspace, run the following from the `order-pipeline-bundle` folder:
 
-```powershell
+```bash
 databricks bundle destroy -t dev
 ```
 

@@ -4,13 +4,13 @@ lab:
   title: Implement and Manage Data Quality Constraints in Unity Catalog
   module: Implement and manage data quality constraints in Unity Catalog
   module-url: https://learn.microsoft.com/training/modules/implement-manage-data-quality-constraints-unity-catalog/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/09-implement-manage-data-quality-constraints-unity-catalog.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/09-implement-manage-data-quality-constraints-unity-catalog.ipynb
   description: In this lab, you build a Lakeflow Spark Declarative Pipeline for ClearCover Insurance that enforces data quality constraints on raw claims data. You implement nullability and range checks using pipeline expectations, validate data types with col().cast(), and handle schema drift using Auto Loader's rescued data column. You then create and run the pipeline in the Databricks UI and monitor data quality metrics.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
 # Lab 09: Implement and Manage Data Quality Constraints in Unity Catalog
@@ -43,7 +43,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You are familiar with basic Python and PySpark concepts.
 - You have completed the earlier labs in this learning path (or are comfortable with Unity Catalog basics).
 
@@ -55,7 +55,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 2. Navigate to or create a folder where you want to store the lab.
 3. Click the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/09-implement-manage-data-quality-constraints-unity-catalog.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/09-implement-manage-data-quality-constraints-unity-catalog.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ---
@@ -127,7 +127,7 @@ Before writing any pipeline code, import the starter pipeline file and create th
 2. Navigate to the folder where you stored the lab notebook.
 3. Click the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/09-implement-manage-data-quality-constraints.py`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/09-implement-manage-data-quality-constraints.py`
 5. The file appears in your workspace as a Python source file — note its path for the next step.
 
 **Create the pipeline:**

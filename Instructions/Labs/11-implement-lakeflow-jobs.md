@@ -1,19 +1,19 @@
 ---
 lab:
   index: 11
-  title: Implement Lakeflow Jobs with Azure Databricks
-  module: Implement Lakeflow Jobs with Azure Databricks
+  title: Implement Lakeflow Jobs with Databricks
+  module: Implement Lakeflow Jobs with Databricks
   module-url: https://learn.microsoft.com/training/modules/implement-lakeflow-jobs/
-  notebook: https://github.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/blob/main/Allfiles/11-implement-lakeflow-jobs.ipynb
-  description: In this lab, you configure and automate a CDR data pipeline for TelConnect using Lakeflow Jobs. You run a pre-built parameterized notebook that processes Call Detail Records through bronze, silver, and gold layers, then configure a Lakeflow Job in the Azure Databricks UI with task dependencies, a job parameter, scheduled and event-based triggers, failure notifications, and retry policies.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/11-implement-lakeflow-jobs.ipynb
+  description: In this lab, you configure and automate a CDR data pipeline for TelConnect using Lakeflow Jobs. You run a pre-built parameterized notebook that processes Call Detail Records through bronze, silver, and gold layers, then configure a Lakeflow Job in the Databricks UI with task dependencies, a job parameter, scheduled and event-based triggers, failure notifications, and retry policies.
   duration: 45 minutes
   level: 300
   islab: true
   primarytopics:
-    - Azure Databricks
+    - Databricks
 ---
 
-# Lab 11: Implement Lakeflow Jobs with Azure Databricks
+# Lab 11: Implement Lakeflow Jobs with Databricks
 
 ## Introduction
 
@@ -22,13 +22,13 @@ You are a data engineer at **TelConnect**, a regional telecommunications provide
 Today's task is to automate that pipeline using **Lakeflow Jobs**. You will:
 
 - Run a pre-built parameterized **medallion architecture** notebook (Bronze → Silver → Gold) that processes CDR data
-- Create a **Lakeflow Job** in the Azure Databricks UI that runs the notebook as an orchestrated task
+- Create a **Lakeflow Job** in the Databricks UI that runs the notebook as an orchestrated task
 - Pass a `processing_date` **job parameter** to the notebook using a dynamic trigger value
 - Add a second downstream task with a **task dependency**
 - Configure an **event-based file arrival trigger** that fires when new CDR files land in the volume
 - Replace the file arrival trigger with a **nightly cron schedule** so the job runs automatically each night
 - Set up **failure notifications** so the network operations team is alerted immediately
-- Configure **automatic retry policies** to handle transient cloud-storage errors
+- Configure **automatic retry policies** to handle transient object-storage errors
 
 ---
 
@@ -42,7 +42,7 @@ To open Genie Code, select the ![assistant-icon](https://raw.githubusercontent.c
 
 ## Prerequisites
 
-- An **Azure Databricks Premium workspace** provisioned using [Lab 00: Set up your Azure Databricks environment](00-setup.md).
+- A **Databricks workspace** with Unity Catalog enabled.
 - You have permission to create catalogs and schemas in Unity Catalog.
 - Basic familiarity with PySpark and Spark SQL.
 
@@ -58,7 +58,7 @@ The notebook contains five exercises that build the Bronze → Silver → Gold p
 2. Navigate to or create a folder where you want to store the lab.
 3. Click the **⋮** (kebab menu) or right-click the folder, then select **Import**.
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/MicrosoftLearning/DP-750T00-Implement-Data-Engineering-Solutions-using-Azure-Databricks/refs/heads/main/Allfiles/11-implement-lakeflow-jobs.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/11-implement-lakeflow-jobs.ipynb`
 5. Open the imported notebook and, in the compute selector at the top, choose **Serverless** compute.
 
 ### Run the notebook
@@ -73,7 +73,7 @@ The notebook contains five exercises that build the Bronze → Silver → Gold p
 
 ## Part 2: Orchestrate with Lakeflow Jobs (UI exercises)
 
-These exercises are the core of this lab. Using the Azure Databricks **Jobs & Pipelines** UI, you wire the notebook you just ran into a production-grade automated job with triggers, schedules, notifications, and retry policies.
+These exercises are the core of this lab. Using the Databricks **Jobs & Pipelines** UI, you wire the notebook you just ran into a production-grade automated job with triggers, schedules, notifications, and retry policies.
 
 > 🤖 **Genie Code reminder:** Open Genie Code in the notebook or workspace sidebar. For UI-only steps, ask it questions like *"How do I add a file arrival trigger to a Lakeflow Job?"* to get contextual guidance fast.
 
