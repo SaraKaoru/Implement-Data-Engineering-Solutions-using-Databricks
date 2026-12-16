@@ -1,0 +1,7 @@
+﻿course_id,course_name,department,credits
+101,Introduction to Programming,Computer Science,3
+102,Data Structures,Computer Science,4
+103,Statistics for Data Science,Data Science,3
+104,Machine Learning Fundamentals,Data Science,4
+105,Calculus I,Mathematics,4
+106,Linear Algebra,Mathematics,3

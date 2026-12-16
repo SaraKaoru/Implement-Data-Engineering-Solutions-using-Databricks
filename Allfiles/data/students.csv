@@ -1,4 +1,4 @@
-student_id,first_name,last_name,email,enrollment_year,program
+﻿student_id,first_name,last_name,email,enrollment_year,major
 1001,Emma,Watson,emma.watson@lakeside.edu,2022,Computer Science
 1002,Liam,Ahmed,liam.ahmed@lakeside.edu,2023,Data Science
 1003,Sofia,Chen,sofia.chen@lakeside.edu,2021,Mathematics
