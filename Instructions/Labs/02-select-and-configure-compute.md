@@ -3,7 +3,7 @@ lab:
   index: 02
   title: Select and Configure Compute in Databricks
   module: Select and Configure Compute in Databricks
-  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/02-select-and-configure-compute.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Demo/02-select-and-configure-compute.ipynb
   description: In this lab, you create and configure an all-purpose cluster in Databricks, install libraries both cluster-scoped and notebook-scoped, and use the faker library to generate and analyze synthetic patient admission records with PySpark. 
   duration: 30 minutes
   level: 300
@@ -58,7 +58,7 @@ Before starting this lab, ensure you have:
 3. Select the **⋮** (kebab) menu next to the folder or right-click the folder, then select **Import**.
 
 4. Choose **URL**, enter the following URL, and select **Import**:
-   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/02-select-and-configure-compute.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Demo/02-select-and-configure-compute.ipynb`
 
 5. Open the imported notebook. You will attach it to **Serverless** compute in a later step.
 

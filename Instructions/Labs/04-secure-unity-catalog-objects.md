@@ -128,4 +128,29 @@ api_key = dbutils.secrets.get(scope="retail-secrets", key="loyalty-api-key")
 
 ---
 
+## Task 1.1 — Create the catalog, schema, and customers table
+
+Before applying the security controls, create the Unity Catalog objects used in this lab:
+
+- Catalog: `retail_catalog`
+- Schema: `retail_catalog.security_lab`
+- Table: `retail_catalog.security_lab.customers`
+
+The customer source data is provided in [`Allfiles/data/customers.json`](../../Allfiles/data/customers.json). Import this JSON file and write the result as a managed Delta table. Do not define the customer rows directly in SQL.
+
+The JSON file contains six records with these fields:
+
+| Field | Type |
+|---|---|
+| `customer_id` | integer |
+| `customer_name` | string |
+| `email` | string |
+| `region` | string |
+| `total_spend` | double |
+| `tier` | string |
+
+> 🤖 Use Genie Code to help determine the commands needed to create the catalog and schema, read JSON, and write a managed Delta table. Leave the Task 1.1 notebook code cell blank and use it as your practice area.
+
+**Expected result:** `retail_catalog.security_lab.customers` exists and contains 6 rows.
+
 You are now ready to open the notebook and complete the exercises.

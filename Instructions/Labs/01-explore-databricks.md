@@ -3,7 +3,7 @@ lab:
   index: 01
   title: Explore Databricks
   module: Explore Databricks
-  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/01-explore-databricks.ipynb
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Demo/01-explore-databricks.ipynb
   description: In this lab, you explore the Databricks workspace UI, upload a sample dataset to a Unity Catalog volume, and work with notebook features including Python, SQL magic commands, and Markdown. You use Genie Code throughout to generate and refine code in the context of CityMoves Transit, a fictional public transportation authority.
   duration: 30 minutes
   level: 200
@@ -109,7 +109,7 @@ Now that the data file is uploaded, import the lab notebook into your Databricks
 3. Click the **⋮** (kebab) menu next to the folder, or right-click it, then select **Import**.
 
 4. Choose **URL**, enter the following URL, and click **Import**:
-   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/01-explore-databricks.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Demo/01-explore-databricks.ipynb`
 
 5. Open the imported notebook. In the compute selector at the top of the notebook, choose **Serverless** compute.
 

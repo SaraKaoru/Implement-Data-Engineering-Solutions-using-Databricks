@@ -3,8 +3,8 @@ lab:
   index: 03
   title: Create and organize objects in Unity Catalog
   module: Create and organize objects in Unity Catalog
-  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/03-create-and-organize-objects-in-unity-catalog.ipynb
-  description: In this lab, you build a complete Unity Catalog namespace for a university data platform — creating a catalog, medallion schemas, managed tables with primary and foreign key constraints, views, a volume, and a reusable SQL function. You practice DDL operations such as adding columns and applying governance tags, and explore how Unity Catalog organizes and governs structured data at every layer of the medallion architecture. By the end, you will have a fully structured, query-ready environment that reflects real-world data engineering practices on Databricks.
+  notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Demo/03-create-and-organize-objects-in-unity-catalog.ipynb
+  description: In this lab, you build a complete Unity Catalog namespace for a university data platform — creating a catalog, medallion schemas, managed tables with primary key constraints, views, a volume, and a reusable SQL function. You practice DDL operations such as adding columns and applying governance tags, and explore how Unity Catalog organizes and governs structured data at every layer of the medallion architecture. By the end, you will have a fully structured, query-ready environment that reflects real-world data engineering practices on Databricks.
   duration: 45 minutes
   level: 300
   islab: true
@@ -25,7 +25,7 @@ In this lab, you design and implement the full Unity Catalog namespace for the L
 By the end of this lab, you will have:
 
 - Created a catalog and medallion schemas following Unity Catalog naming conventions.
-- Created managed tables with primary key and foreign key constraints.
+- Created managed tables with primary key constraints and documented student/course relationships.
 - Built a standard view and a materialized view to serve analytical queries.
 - Created a managed volume and loaded a CSV file into it.
 - Written a reusable SQL scalar function for grade classification.
@@ -62,7 +62,7 @@ Before starting this lab, ensure you have:
 2. Navigate to or create the folder where you want to store your lab notebooks (for example, your home folder).
 3. Select the **⋮** (kebab) menu or right-click the folder, then select **Import**.
 4. Select **URL**, enter the following URL, and select **Import**:
-   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Allfiles/03-create-and-organize-objects-in-unity-catalog.ipynb`
+   `https://raw.githubusercontent.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/refs/heads/main/Demo/03-create-and-organize-objects-in-unity-catalog.ipynb`
 5. Open the imported notebook. In the compute selector at the top of the notebook, choose **Serverless** compute.
 
 ---
@@ -87,9 +87,14 @@ After completing the notebook exercises, you can optionally create a Genie Space
    - `edu_dev.silver.vw_student_enrollments`
    - `edu_dev.gold.vw_department_enrollment_stats`
 3. Name the space `Lakeside University Analytics`.
-4. For the `enrollments.grade` column, update the description to: `Numerical grade on a 0.0–10.0 scale where 8.5+ is an A, 7.0+ is a B, 5.5+ is a C, 4.0+ is a D, and below 4.0 is an F.`
-5. Navigate to the **Chat** tab and ask: *"Which department has the highest average grade?"*
-6. Review the SQL Genie generated and compare it to your **vw_department_enrollment_stats** materialized view.
+4. Add descriptions for the following columns in `edu_dev.gold.vw_department_enrollment_stats`:
+   - `department`: Academic department name
+   - `total_enrollments`: Total enrollment records
+   - `avg_grade`: Average grade rounded to two decimal places
+   - `distinct_students`: Number of unique students enrolled
+5. For the `enrollments.grade` column, update the description to: `Numerical grade on a 0.0–10.0 scale where 8.5+ is an A, 7.0+ is a B, 5.5+ is a C, 4.0+ is a D, and below 4.0 is an F.`
+6. Navigate to the **Chat** tab and ask: *"Which department has the highest average grade?"*
+7. Review the generated SQL and confirm that it uses `avg_grade` from **vw_department_enrollment_stats**.
 
 > 🤖 **Genie Code tip:** You can ask Genie Code from within a Genie space to help you write SQL instructions or define synonyms for columns.
 

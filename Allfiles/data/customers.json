@@ -1,0 +1,50 @@
+[
+  {
+    "customer_id": 1,
+    "customer_name": "Alice Johnson",
+    "email": "alice@northmart.com",
+    "region": "North",
+    "total_spend": 5200.0,
+    "tier": "Standard"
+  },
+  {
+    "customer_id": 2,
+    "customer_name": "Bob Martinez",
+    "email": "bob@northmart.com",
+    "region": "South",
+    "total_spend": 8100.0,
+    "tier": "Premium"
+  },
+  {
+    "customer_id": 3,
+    "customer_name": "Carol Lee",
+    "email": "carol@northmart.com",
+    "region": "North",
+    "total_spend": 3400.0,
+    "tier": "Standard"
+  },
+  {
+    "customer_id": 4,
+    "customer_name": "David Chen",
+    "email": "david@northmart.com",
+    "region": "East",
+    "total_spend": 7800.0,
+    "tier": "Premium"
+  },
+  {
+    "customer_id": 5,
+    "customer_name": "Eve Patel",
+    "email": "eve@northmart.com",
+    "region": "West",
+    "total_spend": 6200.0,
+    "tier": "Standard"
+  },
+  {
+    "customer_id": 6,
+    "customer_name": "Frank Kim",
+    "email": "frank@northmart.com",
+    "region": "South",
+    "total_spend": 4100.0,
+    "tier": "Standard"
+  }
+]
