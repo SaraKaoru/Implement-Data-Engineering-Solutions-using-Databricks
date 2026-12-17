@@ -3,7 +3,6 @@ lab:
   index: 05
   title: Govern Unity Catalog objects
   module: Govern Unity Catalog objects
-  module-url: https://learn.microsoft.com/training/modules/govern-unity-catalog-objects/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/05-govern-unity-catalog-objects.ipynb
   description: In this lab, you apply Unity Catalog governance controls to a connected vehicle data platform built on Databricks. You use SQL to tag tables and columns for PII classification, configure Delta Lake retention policies and run VACUUM to purge deleted data, and enable predictive optimization. You then query system tables to trace data lineage programmatically and analyse the audit log to answer compliance questions about who accessed data and when.
   duration: 30 minutes

@@ -3,7 +3,6 @@ lab:
   index: 11
   title: Implement Lakeflow Jobs with Databricks
   module: Implement Lakeflow Jobs with Databricks
-  module-url: https://learn.microsoft.com/training/modules/implement-lakeflow-jobs/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/11-implement-lakeflow-jobs.ipynb
   description: In this lab, you configure and automate a CDR data pipeline for TelConnect using Lakeflow Jobs. You run a pre-built parameterized notebook that processes Call Detail Records through bronze, silver, and gold layers, then configure a Lakeflow Job in the Databricks UI with task dependencies, a job parameter, scheduled and event-based triggers, failure notifications, and retry policies.
   duration: 45 minutes

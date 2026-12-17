@@ -3,7 +3,6 @@ lab:
   index: 02
   title: Select and Configure Compute in Databricks
   module: Select and Configure Compute in Databricks
-  module-url: https://learn.microsoft.com/training/modules/select-and-configure-compute/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/02-select-and-configure-compute.ipynb
   description: In this lab, you create and configure an all-purpose cluster in Databricks, install libraries both cluster-scoped and notebook-scoped, and use the faker library to generate and analyze synthetic patient admission records with PySpark. 
   duration: 30 minutes

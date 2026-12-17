@@ -3,7 +3,6 @@ lab:
   index: 07
   title: Ingest data into Unity Catalog
   module: Ingest data into Unity Catalog
-  module-url: https://learn.microsoft.com/training/modules/ingest-data-into-unity-catalog/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/07-ingest-data-into-unity-catalog.ipynb
   description: In this lab, you practise the core data ingestion techniques available in Databricks. You load CSV files from a Unity Catalog managed volume into Delta tables using PySpark DataFrames, SQL COPY INTO, and CREATE TABLE AS SELECT. You also configure Auto Loader to automatically detect and process new files from cloud storage, demonstrating exactly-once ingestion for continuously arriving data.
   duration: 45 minutes

@@ -3,7 +3,6 @@ lab:
   index: 12
   title: Implement Development Lifecycle Processes in Databricks
   module: Implement Development Lifecycle Processes in Databricks
-  module-url: https://learn.microsoft.com/training/modules/implement-development-lifecycle-processes-in-azure-databricks/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/12-implement-development-lifecycle-processes-in-azure-databricks.ipynb
   description: In this lab, you implement a testing strategy for a data transformation pipeline using pytest, then package and deploy the pipeline as a Declarative Automation Bundle using the Databricks CLI.
   duration: 45 minutes

@@ -3,7 +3,6 @@ lab:
   index: 04
   title: Secure Unity Catalog objects
   module: Secure Unity Catalog objects
-  module-url: https://learn.microsoft.com/training/modules/secure-unity-catalog-objects/
   notebook: https://github.com/SaraKaoru/Implement-Data-Engineering-Solutions-using-Databricks/blob/main/Allfiles/04-secure-unity-catalog-objects.ipynb
   description: In this lab, you secure Unity Catalog objects in Databricks by granting fine-grained access control to a Databricks group, applying row filters to restrict customer data by region, and masking PII email addresses using column mask functions. You also create a Databricks-backed secret scope and retrieve secrets securely inside a notebook, so sensitive credentials are never exposed in code.
   duration: 45 minutes
