@@ -74,16 +74,34 @@ Before starting this lab, ensure you have:
 
 ---
 
-## Before you open the notebook: Create a Databricks group
+## Before you open the notebook: Create the `retail-analysts` group
 
-You will grant permissions to a Databricks group in Exercise 1. Create the group now so it is ready when you reach that exercise.
+Exercise 1 grants Unity Catalog privileges to the `retail-analysts` group. The group must be an **account-level Databricks group**; legacy workspace-local groups are not compatible with Unity Catalog grants.
+
+You need to be an account admin or workspace admin to create the group. Use one of the following methods.
+
+> **Free Edition note:** Databricks Free Edition has no access to the Account Console or account-level APIs. Therefore, `https://accounts.cloud.databricks.com` may redirect you back to the workspace even when you are the owner/admin of your Free Edition workspace. Use **Option B** below.
+
+### Option A: Account Console (account admins only)
+
+1. Open the Databricks **Account Console** https://accounts.cloud.databricks.com/.
+2. In the sidebar, select **User management** → **Groups**.
+3. Select **Add group**, enter `retail-analysts`, and select **Confirm**.
+4. When prompted, add your own user account as a member of the group.
+5. If the group is not already assigned to this workspace, open **Workspaces**, select the workspace, open **Permissions**, select **Add permissions**, and assign `retail-analysts` to the workspace.
+
+### Option B: Workspace admin settings (use this for Free Edition)
 
 1. In the Databricks workspace, select **your username** (top right) → **Settings**.
-2. Navigate to **Identity and access** → **Groups** → select **Manage** → **Add group**.
-3. Name the group `retail-analysts` and select **Save**.
-4. Once the group is created, add your own user account as a member.
+2. Select **Identity and access** → next to **Groups**, select **Manage**.
+3. Select **Add Group** → **Add new**, enter `retail-analysts`, select the required entitlements, and select **Add**.
+4. Open the group, select **Members**, and add your own user account as a member, if your account has permission to manage the group.
 
-> ℹ️ This group represents the regional analyst team at NorthMart Retail. You will grant it access to the lab schema in Exercise 1.
+If `retail-analysts` does not appear immediately in the group list, clear the search filter and refresh the page.
+
+If the UI only lets you create a **workspace-local group**, that group cannot be used for Unity Catalog grants. In that case, Free Edition cannot run this group-based exercise as written; use an account-level group supplied by an administrator or change the exercise to grant the individual user instead.
+
+> ℹ️ This group represents the regional analyst team at NorthMart Retail. You will grant it access to the lab schema in Exercise 1. Do not run `CREATE GROUP` in the notebook to create a workspace-local group; use the Account Console or workspace admin settings instead.
 
 ---
 
